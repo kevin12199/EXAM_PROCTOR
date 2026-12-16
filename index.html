@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic Assessment &amp; Proctor Portal</title>
+    <style>
+        :root {
+            --bg: #eef2f6;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --navy: #0f294a;
+            --navy-2: #1d4ed8;
+            --gold: #d97706;
+            --teal: #0f766e;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #cbd5e1;
+            --ok: #15803d;
+            --danger: #b91c1c;
+            --shadow-sm: 0 2px 8px rgba(15, 41, 74, 0.06);
+            --shadow-md: 0 10px 24px rgba(15, 41, 74, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+            background: linear-gradient(180deg, #e2e8f0 0%, var(--bg) 260px);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Top Academic Bar */
+        .topbar {
+            background: var(--navy);
+            color: #f8fafc;
+            border-bottom: 4px solid var(--gold);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .topbar-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 14px 22px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .crest {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--gold), #f59e0b);
+            color: var(--navy);
+            font-weight: 800;
+            font-size: 1.05rem;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 1.15rem;
+            letter-spacing: 0.2px;
+        }
+
+        .brand p {
+            margin: 2px 0 0;
+            font-size: 0.78rem;
+            color: #cbd5e1;
+        }
+
+        .nav-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+            border-color: var(--gold);
+            transform: translateY(-1px);
+        }
+
+        .student-badge {
+            background: #173b68;
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fef3c7;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 1180px;
+            margin: 26px auto 44px;
+            padding: 0 22px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+            background: rgba(255, 255, 255, 0.78);
+            padding: 9px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .breadcrumb span.active-crumb {
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(120deg, #eff6ff 0%, #f8fafc 65%, #fffbeb 100%);
+            border: 1px solid #bfdbfe;
+            border-left: 5px solid var(--navy-2);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .welcome-banner:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .welcome-banner h3 {
+            margin: 0 0 4px;
+            color: var(--navy);
+            font-size: 1.05rem;
+        }
+
+        .welcome-banner p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.45;
+        }
+
+        .notice-error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-left: 5px solid var(--danger);
+            color: #7f1d1d;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid #94a3b8;
+            border-radius: 9px;
+            font-size: 0.95rem;
+            background: #fff;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--navy-2);
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+        }
+
+        .btn {
+            background: var(--navy);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .btn:hover {
+            background: var(--navy-2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(15, 41, 74, 0.18);
+        }
+
+        .btn.accent {
+            background: var(--teal);
+        }
+
+        .btn.accent:hover {
+            background: #0d9488;
+        }
+
+        .btn.gold {
+            background: var(--gold);
+            color: #fff;
+        }
+
+        .btn.gold:hover {
+            background: #b45309;
+        }
+
+        .btn.ghost {
+            background: var(--surface-soft);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn.ghost:hover {
+            background: #e2e8f0;
+            border-color: #64748b;
+        }
+
+        .stage-swap {
+            animation: stageSwap 0.22s ease;
+        }
+
+        @keyframes stageSwap {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        /* 10 Subjects Grid */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .subject-tile {
+            background: var(--surface-soft);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+        }
+
+        .subject-tile:hover {
+            transform: translateY(-4px);
+            border-color: var(--navy-2);
+            background: #eff6ff;
+            box-shadow: var(--shadow-md);
+        }
+
+        .subject-code {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--navy);
+            background: #e0e7ff;
+            padding: 3px 8px;
+            border-radius: 6px;
+            width: fit-content;
+        }
+
+        .subject-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin: 4px 0;
+        }
+
+        .subject-meta {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* 10 Units Grid */
+        .units-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .unit-tile {
+            background: #ffffff;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+        }
+
+        .unit-tile:hover {
+            transform: translateY(-3px);
+            border-color: var(--teal);
+            background: #f0fdfa;
+            box-shadow: var(--shadow-md);
+        }
+
+        .unit-tile strong {
+            display: block;
+            color: var(--navy);
+            font-size: 0.94rem;
+            margin-bottom: 4px;
+        }
+
+        .unit-tile span {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* Exam Layout + Proctor */
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .exam-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .proctor-box {
+            position: sticky;
+            top: 16px;
+            background: #0b1324;
+            color: #f8fafc;
+            border-radius: 14px;
+            padding: 14px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .proctor-box h4 {
+            margin: 0 0 10px;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #stage {
+            position: relative;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 3px solid #22c55e;
+            background: #020617;
+        }
+
+        #stage.alert {
+            border-color: #ef4444;
+        }
+
+        video,
+        canvas {
+            display: block;
+            width: 100%;
+            transform: scaleX(-1);
+        }
+
+        canvas {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        #banner {
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: 7px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-align: center;
+            background: #14532d;
+            color: #bbf7d0;
+        }
+
+        #banner.warning {
+            background: #78350f;
+            color: #fde68a;
+        }
+
+        #banner.alert {
+            background: #7f1d1d;
+            color: #fecaca;
+        }
+
+        #telemetry {
+            margin-top: 6px;
+            font-family: monospace;
+            font-size: 0.74rem;
+            color: #94a3b8;
+            text-align: center;
+        }
+
+        .q-block {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 14px;
+            background: #fff;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .q-block:hover {
+            border-color: #93c5fd;
+            box-shadow: 0 4px 12px rgba(15, 41, 74, 0.06);
+        }
+
+        .q-text {
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .opt-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 7px;
+            cursor: pointer;
+            font-weight: 400;
+            transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .opt-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .opt-row:hover {
+            background: #eff6ff;
+            border-color: var(--navy-2);
+            transform: translateX(3px);
+        }
+
+        .opt-row input {
+            width: auto;
+            margin: 0;
+        }
+
+        .result-hero {
+            background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .score-num {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin: 8px 0;
+        }
+
+        .post-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .review-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .review-card.ok {
+            border-left: 5px solid var(--ok);
+            background: #f0fdf4;
+        }
+
+        .review-card.bad {
+            border-left: 5px solid var(--danger);
+            background: #fef2f2;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <div class="crest">UA</div>
+                <div>
+                    <h1>University Academic &amp; Exam Portal</h1>
+                    <p>10 Subjects • 10 Units per Subject • 20 MCQs per Unit • AI Webcam Proctoring</p>
+                </div>
+            </div>
+            <div class="nav-group">
+                <span id="student-badge" class="student-badge hidden"></span>
+                <button type="button" id="top-home-btn" class="nav-btn hidden">Homepage</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div id="breadcrumb" class="breadcrumb hidden"></div>
+
+        <!-- 1. LOGIN VIEW -->
+        <section id="login-view" class="card">
+            <h2 style="margin-top: 0; color: var(--navy);">Student Portal Sign-In</h2>
+            <p style="color: var(--muted); margin-top: 0;">
+                Sign in with your student details to view your welcome banner and choose from 10 subjects.
+            </p>
+            <form id="login-form">
+                <div class="form-grid">
+                    <div>
+                        <label for="inp-name">Full Name</label>
+                        <input id="inp-name" type="text" placeholder="e.g. Onyancha Kevin" required />
+                    </div>
+                    <div>
+                        <label for="inp-reg">Registration Number</label>
+                        <input id="inp-reg" type="text" placeholder="e.g. SCT211-0059/2025" required />
+                    </div>
+                    <div>
+                        <label for="inp-pin">Student Passcode</label>
+                        <input id="inp-pin" type="password" placeholder="Enter passcode" required />
+                    </div>
+                </div>
+                <div style="margin-top: 18px;">
+                    <button type="submit" class="btn">Enter Academic Portal</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 2. IN-PLACE SUBJECTS / UNITS / EXAM VIEW -->
+        <section id="portal-view" class="hidden">
+            <div id="portal-welcome" class="welcome-banner">
+                <h3 id="portal-welcome-heading">Welcome!</h3>
+                <p id="portal-welcome-text"></p>
+            </div>
+
+            <div id="camera-error-box" class="notice-error hidden"></div>
+
+            <!-- Stage A: 10 Subjects Only -->
+            <div id="subjects-stage" class="card stage-swap">
+                <div class="panel-header">
+                    <div>
+                        <h3 style="margin: 0; color: var(--navy);">Subjects (10 Available)</h3>
+                        <p style="color: var(--muted); font-size: 0.88rem; margin: 4px 0 0;">
+                            Click a subject name to open its 10 unit exams.
+                        </p>
+                    </div>
+                </div>
+                <div id="subjects-grid" class="subjects-grid"></div>
+            </div>
+
+            <!-- Stage B: 10 Units Only (Subjects hidden while viewing Units) -->
+            <div id="units-stage" class="card stage-swap hidden">
+                <div class="panel-header">
+                    <div>
+                        <h3 id="units-stage-title" style="margin: 0; color: var(--navy);">Units</h3>
+                        <p style="color: var(--muted); font-size: 0.88rem; margin: 4px 0 0;">
+                            Click a unit name—your browser will request webcam permission before opening the 20-question
+                            exam.
+                        </p>
+                    </div>
+                    <button type="button" id="back-to-subjects-btn" class="btn ghost">← Back to Subjects</button>
+                </div>
+                <div id="units-grid" class="units-grid"></div>
+            </div>
+
+            <!-- Stage C: 20-Question Exam + Webcam Proctor Only (Units hidden while taking Exam) -->
+            <div id="exam-stage" class="stage-swap hidden">
+                <div class="exam-layout">
+                    <div class="card">
+                        <div class="panel-header">
+                            <div>
+                                <strong id="exam-header-title" style="color: var(--navy); font-size: 1.05rem;">Unit
+                                    Exam</strong>
+                                <div id="answered-badge"
+                                    style="font-weight: 700; color: var(--navy-2); font-size: 0.88rem; margin-top: 4px;">
+                                    Answered: 0 / 20
+                                </div>
+                            </div>
+                            <button type="button" id="back-to-units-btn" class="btn ghost">← Back to Units</button>
+                        </div>
+                        <form id="exam-form">
+                            <div id="questions-list"></div>
+                            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px;">
+                                <button type="submit" class="btn accent">Submit Exam &amp; Get Marks</button>
+                                <button type="button" id="cancel-exam-btn" class="btn ghost">Cancel to Units</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <aside class="proctor-box">
+                        <h4>
+                            <span>Live Webcam Proctor</span>
+                            <span id="alert-badge" style="color: #fbbf24;">Alerts: 0</span>
+                        </h4>
+                        <div id="stage">
+                            <video id="webcam" autoplay playsinline muted></video>
+                            <canvas id="overlay"></canvas>
+                        </div>
+                        <div id="banner">Initializing camera &amp; model...</div>
+                        <div id="telemetry">Yaw: -- | Pitch: -- | Gaze: --</div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. POST-EXAM FEEDBACK & END MESSAGE VIEW -->
+        <section id="result-view" class="card stage-swap hidden">
+            <div class="result-hero">
+                <h2 id="end-heading" style="margin: 0; color: var(--navy);">Exam Completed</h2>
+                <div id="score-text" class="score-num">0 / 20 (0%)</div>
+                <p id="end-message" style="max-width: 720px; margin: 8px auto; color: #1e293b; line-height: 1.5;"></p>
+                <p id="integrity-line" style="font-weight: 700; margin: 8px 0 0;"></p>
+
+                <div class="post-actions">
+                    <button type="button" id="act-homepage" class="btn ghost">Homepage</button>
+                    <button type="button" id="act-redo" class="btn gold">Redo Exam</button>
+                    <button type="button" id="act-unit" class="btn accent">Back to Unit</button>
+                    <button type="button" id="act-subject" class="btn">Back to Subject</button>
+                </div>
+            </div>
+
+            <h3 style="color: var(--navy);">Marks Feedback &amp; Answer Key</h3>
+            <div id="review-list"></div>
+        </section>
+    </main>
+
+    <script type="module">
+        import {
+            FaceLandmarker,
+            FilesetResolver
+        } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+
+        /* ---------------- 1. 10 SUBJECTS x 10 UNITS x 20 MCQs ---------------- */
+        const CURRICULUM = [
+            {
+                code: "CSC-101",
+                name: "Computer Science",
+                desc: "Algorithms, data structures, OS, networks & AI fundamentals.",
+                mcqs: [
+                    { q: "Which structure follows Last-In, First-Out (LIFO) ordering?", opts: ["Queue", "Stack", "Linked List", "Tree"], ans: 1 },
+                    { q: "Binary search on a sorted array of n items runs in:", opts: ["O(n)", "O(n log n)", "O(log n)", "O(1)"], ans: 2 },
+                    { q: "Which register stores the address of the next instruction?", opts: ["Program Counter", "Accumulator", "Status Register", "Data Bus"], ans: 0 },
+                    { q: "Which SQL clause filters grouped rows after aggregation?", opts: ["WHERE", "GROUP BY", "HAVING", "ORDER BY"], ans: 2 }
+                ]
+            },
+            {
+                code: "MTH-102",
+                name: "Calculus & Algebra",
+                desc: "Limits, derivatives, integrals, matrices & linear systems.",
+                mcqs: [
+                    { q: "What is d/dx (x^3)?", opts: ["x^2", "3x^2", "3x^3", "6x"], ans: 1 },
+                    { q: "What is the determinant of [[2, 0], [0, 5]]?", opts: ["2", "5", "7", "10"], ans: 3 },
+                    { q: "Integral of 2x dx equals:", opts: ["x^2 + C", "2x^2 + C", "x + C", "x^3 + C"], ans: 0 },
+                    { q: "Two non-zero vectors with dot product 0 are:", opts: ["Parallel", "Orthogonal", "Collinear", "Equal"], ans: 1 }
+                ]
+            },
+            {
+                code: "PHY-103",
+                name: "Applied Physics",
+                desc: "Mechanics, waves, electricity, magnetism & modern physics.",
+                mcqs: [
+                    { q: "SI unit of electric current is the:", opts: ["Volt", "Ohm", "Ampere", "Coulomb"], ans: 2 },
+                    { q: "Kinetic energy of mass m and speed v is:", opts: ["mv", "0.5mv^2", "mgh", "v^2/m"], ans: 1 },
+                    { q: "Lenz's law relates to:", opts: ["Induced EMF direction", "Gas pressure", "Lens focal length", "Sound pitch"], ans: 0 },
+                    { q: "Wave speed equals frequency multiplied by:", opts: ["Amplitude", "Wavelength", "Period", "Phase"], ans: 1 }
+                ]
+            },
+            {
+                code: "ELC-104",
+                name: "Analogue Electronics",
+                desc: "Diodes, BJTs, MOSFETs, op-amps & signal amplification.",
+                mcqs: [
+                    { q: "Silicon diode forward voltage drop approximation is:", opts: ["0.1 V", "0.7 V", "2.0 V", "5.0 V"], ans: 1 },
+                    { q: "Shockley diode current depends exponentially on:", opts: ["Voltage across diode", "Ambient humidity", "Wire length", "Core permeability"], ans: 0 },
+                    { q: "A common-emitter amplifier typically provides:", opts: ["Phase inversion", "Zero voltage gain", "Only current gain", "Digital logic"], ans: 0 },
+                    { q: "An ideal op-amp has:", opts: ["Zero input impedance", "Infinite open-loop gain", "Zero gain", "Only DC output"], ans: 1 }
+                ]
+            },
+            {
+                code: "DBM-105",
+                name: "Database Systems",
+                desc: "Entity-relationship modeling, normalization, transactions & indexing.",
+                mcqs: [
+                    { q: "ACID 'I' stands for:", opts: ["Indexing", "Isolation", "Inheritance", "Iteration"], ans: 1 },
+                    { q: "A foreign key enforces:", opts: ["Referential integrity", "UI layout", "CPU caching", "File compression"], ans: 0 },
+                    { q: "3NF removes:", opts: ["Transitive dependencies", "Primary keys", "Tables", "Views"], ans: 0 },
+                    { q: "B+ trees are widely used for:", opts: ["Database indexing", "Audio mixing", "3D rendering", "Spell checking"], ans: 0 }
+                ]
+            },
+            {
+                code: "NET-106",
+                name: "Computer Networks",
+                desc: "TCP/IP, routing, subnetting, wireless security & HTTP.",
+                mcqs: [
+                    { q: "TCP provides:", opts: ["Connection-oriented reliable delivery", "Broadcast frames only", "Physical modulation", "MAC spoofing"], ans: 0 },
+                    { q: "Default HTTPS port is:", opts: ["21", "53", "80", "443"], ans: 3 },
+                    { q: "ARP resolves an IP address to a:", opts: ["MAC address", "Domain name", "Subnet mask", "DNS record"], ans: 0 },
+                    { q: "Subnet mask /24 provides how many host addresses (usable)?", opts: ["256", "254", "128", "64"], ans: 1 }
+                ]
+            },
+            {
+                code: "SWE-107",
+                name: "Software Engineering",
+                desc: "Requirements, UML, agile workflows, testing & architecture.",
+                mcqs: [
+                    { q: "Unit testing verifies:", opts: ["Individual functions/modules", "Production billing", "Server hardware", "ISP routing"], ans: 0 },
+                    { q: "Version control branching supports:", opts: ["Parallel feature work", "Deleting RAM", "Overclocking", "CRT calibration"], ans: 0 },
+                    { q: "High cohesion and low coupling improves:", opts: ["Maintainability", "Syntax errors", "Disk fragmentation", "Boot delay"], ans: 0 },
+                    { q: "CI/CD automates:", opts: ["Building, testing & deployment", "Paper grading", "Battery charging", "Monitor cleaning"], ans: 0 }
+                ]
+            },
+            {
+                code: "STA-108",
+                name: "Probability & Stats",
+                desc: "Distributions, expectation, variance, sampling & regression.",
+                mcqs: [
+                    { q: "Probability of an impossible event is:", opts: ["0", "0.5", "1", "-1"], ans: 0 },
+                    { q: "Mean of [4, 6, 8, 10] is:", opts: ["5", "6", "7", "8"], ans: 2 },
+                    { q: "Standard deviation is the square root of:", opts: ["Mean", "Median", "Variance", "Mode"], ans: 2 },
+                    { q: "Correlation coefficient r always lies between:", opts: ["0 and 1", "-1 and 1", "-10 and 10", "1 and 100"], ans: 1 }
+                ]
+            },
+            {
+                code: "SEC-109",
+                name: "Cybersecurity Basics",
+                desc: "Encryption, hashing, authentication, access control & defense.",
+                mcqs: [
+                    { q: "Cryptographic hash functions are designed to be:", opts: ["One-way / preimage resistant", "Reversible by key", "Plaintext readable", "Unbounded in size"], ans: 0 },
+                    { q: "MFA strengthens login security by requiring:", opts: ["Multiple verification factors", "Longer usernames only", "Disabled firewalls", "Public Wi-Fi"], ans: 0 },
+                    { q: "TLS protects data primarily by:", opts: ["Encryption & authentication", "Increasing DPI", "Removing headers", "Compressing JPGs"], ans: 0 },
+                    { q: "Principle of least privilege grants:", opts: ["Only necessary access", "Admin rights to all", "Public write access", "Root shell by default"], ans: 0 }
+                ]
+            },
+            {
+                code: "ETH-110",
+                name: "Academic & Tech Ethics",
+                desc: "Digital literacy, data privacy, academic integrity & impact.",
+                mcqs: [
+                    { q: "Academic integrity during an exam requires:", opts: ["Independent honest work", "Sharing answer keys", "Unapproved aids", "Impersonation"], ans: 0 },
+                    { q: "Data minimization in privacy means collecting:", opts: ["Only data needed for purpose", "Every possible personal file", "Passwords in plain CSV", "Publicly leaked logs"], ans: 0 },
+                    { q: "Digital literacy helps communities by:", opts: ["Expanding safe & informed tech use", "Hiding information", "Blocking education", "Increasing fraud"], ans: 0 },
+                    { q: "Informed consent means users are:", opts: ["Clearly notified & agree", "Tricked by dark patterns", "Unaware of collection", "Forced without notice"], ans: 0 }
+                ]
+            }
+        ];
+
+        function getUnitsForSubject(subj) {
+            return Array.from({ length: 10 }, (_, idx) => ({
+                number: idx + 1,
+                title: `Unit ${idx + 1}: ${subj.name} Topic ${idx + 1}`,
+                subtitle: "20 Multiple-Choice Questions • Requires Webcam Permission"
+            }));
+        }
+
+        function generateUnitExam(subj, unitObj) {
+            const questions = [];
+            for (let i = 0; i < 20; i++) {
+                const base = subj.mcqs[i % subj.mcqs.length];
+                questions.push({
+                    number: i + 1,
+                    prompt: `Unit ${unitObj.number} • Q${i + 1}: ${base.q}`,
+                    options: [...base.opts],
+                    correctIndex: base.ans
+                });
+            }
+            return questions;
+        }
+
+        /* ---------------- 2. APPLICATION STATE ---------------- */
+        let student = null;
+        let activeSubject = null;
+        let activeUnit = null;
+        let activeQuestions = [];
+        let examRunning = false;
+        let proctorAlerts = 0;
+
+        const loginView = document.getElementById("login-view");
+        const portalView = document.getElementById("portal-view");
+        const resultView = document.getElementById("result-view");
+
+        const subjectsStage = document.getElementById("subjects-stage");
+        const unitsStage = document.getElementById("units-stage");
+        const examStage = document.getElementById("exam-stage");
+
+        const studentBadge = document.getElementById("student-badge");
+        const topHomeBtn = document.getElementById("top-home-btn");
+        const breadcrumb = document.getElementById("breadcrumb");
+        const cameraErrorBox = document.getElementById("camera-error-box");
+
+        const welcomeHeading = document.getElementById("portal-welcome-heading");
+        const welcomeText = document.getElementById("portal-welcome-text");
+
+        function clearCameraError() {
+            cameraErrorBox.textContent = "";
+            cameraErrorBox.classList.add("hidden");
+        }
+
+        function showCameraError(msg) {
+            cameraErrorBox.textContent = msg;
+            cameraErrorBox.classList.remove("hidden");
+        }
+
+        function updateBreadcrumb(stageName) {
+            if (!student) {
+                breadcrumb.classList.add("hidden");
+                return;
+            }
+            breadcrumb.classList.remove("hidden");
+            const parts = ["Homepage", "Subjects"];
+            if (activeSubject) parts.push(activeSubject.name);
+            if (activeUnit) parts.push(`Unit ${activeUnit.number}`);
+            if (stageName) parts.push(stageName);
+
+            breadcrumb.innerHTML = parts
+                .map((p, idx) =>
+                    idx === parts.length - 1
+                        ? `<span class="active-crumb">${p}</span>`
+                        : `<span>${p}</span><span>›</span>`
+                )
+                .join("");
+        }
+
+        function setPortalSubstage(substageEl) {
+            loginView.classList.add("hidden");
+            resultView.classList.add("hidden");
+            portalView.classList.remove("hidden");
+
+            [subjectsStage, unitsStage, examStage].forEach((el) => el.classList.add("hidden"));
+            substageEl.classList.remove("hidden");
+        }
+
+        /* ---------------- 3. WEBCAM PERMISSION & EXAM ENTRY ---------------- */
+        async function requestWebcamStream() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                throw new Error("This browser does not support webcam access (getUserMedia).");
+            }
+            return await navigator.mediaDevices.getUserMedia({
+                video: { width: 640, height: 480 },
+                audio: false
+            });
+        }
+
+        function formatCameraError(err) {
+            if (err?.name === "NotAllowedError" || err?.name === "PermissionDeniedError") {
+                return "Webcam permission was denied. Please allow camera access in your browser and click the unit again to enter the exam.";
+            }
+            if (err?.name === "NotFoundError") {
+                return "No webcam was detected on this device. Connect a webcam to take this proctored exam.";
+            }
+            if (err?.name === "NotReadableError") {
+                return "Your webcam is currently busy in another app. Close other camera apps and try again.";
+            }
+            return `Unable to access webcam: ${err?.message || err}`;
+        }
+
+        function showSubjectsStage() {
+            examRunning = false;
+            stopProctor();
+            clearCameraError();
+            activeSubject = null;
+            activeUnit = null;
+
+            welcomeHeading.textContent = `Welcome to the Portal, ${student.name}!`;
+            welcomeText.textContent =
+                `Signed in as ${student.name} (${student.reg}). Select any subject below—its 10 units will replace the subject list.`;
+
+            renderSubjects();
+            setPortalSubstage(subjectsStage);
+            updateBreadcrumb("10 Subjects");
+        }
+
+        function renderSubjects() {
+            const grid = document.getElementById("subjects-grid");
+            grid.innerHTML = "";
+            CURRICULUM.forEach((subj) => {
+                const tile = document.createElement("button");
+                tile.type = "button";
+                tile.className = "subject-tile";
+                tile.innerHTML = `
+          <div>
+            <span class="subject-code">${subj.code}</span>
+            <div class="subject-name">${subj.name}</div>
+            <div class="subject-meta">${subj.desc}</div>
+          </div>
+          <div class="subject-meta" style="font-weight: 600; color: var(--navy-2);">
+            10 Units • Open Units →
+          </div>
+        `;
+                tile.addEventListener("click", () => showUnitsStage(subj));
+                grid.appendChild(tile);
+            });
+        }
+
+        function showUnitsStage(subj) {
+            examRunning = false;
+            stopProctor();
+            clearCameraError();
+            activeSubject = subj;
+            activeUnit = null;
+
+            welcomeHeading.textContent = `${subj.name} (${subj.code}) — Select a Unit`;
+            welcomeText.textContent =
+                "Click any unit below to request webcam access and start its 20-question proctored exam.";
+
+            document.getElementById("units-stage-title").textContent =
+                `${subj.name} (${subj.code}) — 10 Unit Exams`;
+
+            const grid = document.getElementById("units-grid");
+            grid.innerHTML = "";
+            getUnitsForSubject(subj).forEach((u) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "unit-tile";
+                btn.innerHTML = `
+          <strong>${u.title}</strong>
+          <span>${u.subtitle}</span>
+        `;
+                btn.addEventListener("click", () => launchExamSession(subj, u));
+                grid.appendChild(btn);
+            });
+
+            setPortalSubstage(unitsStage);
+            updateBreadcrumb("10 Units");
+        }
+
+        document.getElementById("login-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("inp-name").value.trim();
+            const reg = document.getElementById("inp-reg").value.trim();
+            student = { name, reg };
+
+            studentBadge.textContent = `${name} • ${reg}`;
+            studentBadge.classList.remove("hidden");
+            topHomeBtn.classList.remove("hidden");
+
+            showSubjectsStage();
+        });
+
+        topHomeBtn.addEventListener("click", () => {
+            if (!student) return;
+            showSubjectsStage();
+        });
+
+        document.getElementById("back-to-subjects-btn").addEventListener("click", () => {
+            showSubjectsStage();
+        });
+
+        async function launchExamSession(subj, unitObj) {
+            activeSubject = subj;
+            activeUnit = unitObj;
+            clearCameraError();
+            stopProctor();
+
+            let stream;
+            try {
+                welcomeHeading.textContent = `Webcam Permission Requested — ${subj.name} (${unitObj.title})`;
+                welcomeText.textContent =
+                    "Please allow webcam access in your browser prompt to open this proctored exam.";
+                stream = await requestWebcamStream();
+            } catch (err) {
+                console.error("Webcam permission error:", err);
+                showCameraError(formatCameraError(err));
+                showUnitsStage(subj);
+                showCameraError(formatCameraError(err));
+                return;
+            }
+
+            activeQuestions = generateUnitExam(subj, unitObj);
+            proctorAlerts = 0;
+            document.getElementById("alert-badge").textContent = "Alerts: 0";
+
+            welcomeHeading.textContent = `Welcome! Webcam Enabled — ${subj.name} (${unitObj.title})`;
+            welcomeText.textContent =
+                `Candidate ${student.name} (${student.reg}). Answer all 20 multiple-choice questions while the live proctor monitors your session.`;
+
+            document.getElementById("exam-header-title").textContent =
+                `${subj.code} • ${unitObj.title} (20 Questions)`;
+            document.getElementById("answered-badge").textContent = "Answered: 0 / 20";
+
+            const list = document.getElementById("questions-list");
+            list.innerHTML = "";
+            const labels = ["A", "B", "C", "D"];
+
+            activeQuestions.forEach((item, qIdx) => {
+                const block = document.createElement("div");
+                block.className = "q-block";
+                const optsHtml = item.options
+                    .map(
+                        (opt, oIdx) => `
+            <label class="opt-row">
+              <input type="radio" name="ans_${qIdx}" value="${oIdx}" />
+              <span><strong>${labels[oIdx]}.</strong> ${opt}</span>
+            </label>`
+                    )
+                    .join("");
+                block.innerHTML = `<div class="q-text">${item.prompt}</div><div>${optsHtml}</div>`;
+                list.appendChild(block);
+            });
+
+            list.onchange = () => {
+                const count = list.querySelectorAll("input[type='radio']:checked").length;
+                document.getElementById("answered-badge").textContent = `Answered: ${count} / 20`;
+            };
+
+            examRunning = true;
+            setPortalSubstage(examStage);
+            updateBreadcrumb("20-Question Exam");
+            await startProctor(stream);
+        }
+
+        document.getElementById("back-to-units-btn").addEventListener("click", () => {
+            if (activeSubject) showUnitsStage(activeSubject);
+        });
+
+        document.getElementById("cancel-exam-btn").addEventListener("click", () => {
+            if (activeSubject) showUnitsStage(activeSubject);
+        });
+
+        /* ---------------- 4. GRADING & POST-EXAM ACTIONS ---------------- */
+        document.getElementById("exam-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            examRunning = false;
+            stopProctor();
+
+            const labels = ["A", "B", "C", "D"];
+            let correctCount = 0;
+            const reviewList = document.getElementById("review-list");
+            reviewList.innerHTML = "";
+
+            activeQuestions.forEach((item, idx) => {
+                const pickedEl = document.querySelector(`input[name="ans_${idx}"]:checked`);
+                const pickedIdx = pickedEl ? Number(pickedEl.value) : -1;
+                const ok = pickedIdx === item.correctIndex;
+                if (ok) correctCount++;
+
+                const card = document.createElement("div");
+                card.className = `review-card ${ok ? "ok" : "bad"}`;
+                const pickedText = pickedIdx >= 0 ? `${labels[pickedIdx]}. ${item.options[pickedIdx]}` : "Unanswered";
+                const rightText = `${labels[item.correctIndex]}. ${item.options[item.correctIndex]}`;
+                card.innerHTML = `
+          <div><strong>${item.prompt}</strong></div>
+          <div style="margin-top: 6px; font-size: 0.88rem;">
+            Your Selection: <strong>${pickedText}</strong> &nbsp;|&nbsp;
+            Correct Answer: <strong>${rightText}</strong>
+          </div>
+        `;
+                reviewList.appendChild(card);
+            });
+
+            const pct = Math.round((correctCount / activeQuestions.length) * 100);
+            const verdict =
+                pct >= 75 ? "Distinction — strong performance on this unit." :
+                    pct >= 50 ? "Passed — solid progress on this unit." :
+                        "Below Pass Mark — review the answer key below and try again.";
+
+            document.getElementById("end-heading").textContent =
+                `Exam Completed — ${activeSubject.name} (${activeUnit.title})`;
+            document.getElementById("score-text").textContent =
+                `${correctCount} / ${activeQuestions.length} (${pct}%)`;
+            document.getElementById("end-message").textContent =
+                `Thank you, ${student.name} (${student.reg}). You have finished ${activeUnit.title} in ${activeSubject.name}. ${verdict}`;
+
+            const integrityEl = document.getElementById("integrity-line");
+            if (proctorAlerts === 0) {
+                integrityEl.style.color = "var(--ok)";
+                integrityEl.textContent = "Proctor Report: 0 Cheating Alerts Recorded";
+            } else {
+                integrityEl.style.color = "var(--danger)";
+                integrityEl.textContent = `Proctor Report: ${proctorAlerts} Cheating Alert(s) Sent to Server`;
+            }
+
+            loginView.classList.add("hidden");
+            portalView.classList.add("hidden");
+            resultView.classList.remove("hidden");
+            updateBreadcrumb("Results & Feedback");
+        });
+
+        document.getElementById("act-homepage").addEventListener("click", () => {
+            showSubjectsStage();
+        });
+
+        document.getElementById("act-redo").addEventListener("click", async () => {
+            if (activeSubject && activeUnit) {
+                await launchExamSession(activeSubject, activeUnit);
+            }
+        });
+
+        document.getElementById("act-unit").addEventListener("click", () => {
+            if (activeSubject) {
+                showUnitsStage(activeSubject);
+            } else {
+                showSubjectsStage();
+            }
+        });
+
+        document.getElementById("act-subject").addEventListener("click", () => {
+            showSubjectsStage();
+        });
+
+        /* ---------------- 5. MEDIAPIPE WEBCAM PROCTOR & WEBSOCKET ---------------- */
+        const YAW_THRESHOLD = 0.22;
+        const PITCH_THRESHOLD = 0.16;
+        const GAZE_LOW = 0.35;
+        const GAZE_HIGH = 0.65;
+        const GRACE_SECONDS = 1.5;
+
+        const video = document.getElementById("webcam");
+        const canvas = document.getElementById("overlay");
+        const ctx = canvas.getContext("2d");
+        const banner = document.getElementById("banner");
+        const stage = document.getElementById("stage");
+        const telemetry = document.getElementById("telemetry");
+
+        let landmarker = null;
+        let streamRef = null;
+        let rafHandle = null;
+        let violationStart = null;
+        let lastTime = -1;
+        let lastSentMs = 0;
+
+        const socket = new WebSocket("ws://localhost:8000/ws/proctor");
+        socket.addEventListener("error", () => {
+            console.warn("WebSocket server ws://localhost:8000/ws/proctor not reachable.");
+        });
+
+        function snapBase64() {
+            const c = document.createElement("canvas");
+            c.width = video.videoWidth;
+            c.height = video.videoHeight;
+            c.getContext("2d").drawImage(video, 0, 0);
+            return c.toDataURL("image/jpeg", 0.7);
+        }
+
+        function sendAlert(reason, metrics) {
+            const now = performance.now();
+            if (now - lastSentMs < 2500) return;
+            lastSentMs = now;
+            proctorAlerts++;
+            document.getElementById("alert-badge").textContent = `Alerts: ${proctorAlerts}`;
+
+            if (socket.readyState !== WebSocket.OPEN) return;
+            socket.send(JSON.stringify({
+                session_id: `${student.reg}_${activeSubject.code}_U${activeUnit.number}`,
+                event: "CHEATING_ALERT",
+                reason: `${student.name} (${activeSubject.code} U${activeUnit.number}): ${reason}`,
+                metrics,
+                timestamp: new Date().toISOString(),
+                snapshot_b64: snapBase64()
+            }));
+        }
+
+        function gazeRatio(lm, outerIdx, innerIdx, irisIndices) {
+            const irisX = irisIndices.reduce((acc, idx) => acc + lm[idx].x, 0) / irisIndices.length;
+            const minX = Math.min(lm[outerIdx].x, lm[innerIdx].x);
+            const maxX = Math.max(lm[outerIdx].x, lm[innerIdx].x);
+            return Math.min(1, Math.max(0, (irisX - minX) / Math.max(maxX - minX, 1e-6)));
+        }
+
+        function estimateHeadTurn(lm) {
+            const nose = lm[1];
+            const leftCorner = lm[263];
+            const rightCorner = lm[33];
+            const distLeft = Math.abs(nose.x - leftCorner.x);
+            const distRight = Math.abs(nose.x - rightCorner.x);
+            const eyeSpan = Math.max(Math.abs(leftCorner.x - rightCorner.x), 1e-6);
+            const yawNorm = (distLeft - distRight) / eyeSpan;
+
+            const eyeMidY = (leftCorner.y + rightCorner.y) / 2;
+            const chinY = lm[152].y;
+            const faceHeight = Math.max(Math.abs(chinY - eyeMidY), 1e-6);
+            const pitchNorm = (nose.y - eyeMidY) / faceHeight - 0.45;
+            return { yawNorm, pitchNorm };
+        }
+
+        function applyProctorStatus(reason, metrics = {}) {
+            const nowSec = performance.now() / 1000;
+            if (!reason) {
+                violationStart = null;
+                banner.textContent = "STATUS: FOCUSED";
+                banner.className = "";
+                stage.classList.remove("alert");
+                return;
+            }
+
+            if (violationStart === null) violationStart = nowSec;
+            const elapsed = nowSec - violationStart;
+
+            if (elapsed >= GRACE_SECONDS) {
+                banner.textContent = `CHEATING ALERT: ${reason}`;
+                banner.className = "alert";
+                stage.classList.add("alert");
+                sendAlert(reason, metrics);
+            } else {
+                const left = (GRACE_SECONDS - elapsed).toFixed(1);
+                banner.textContent = `WARNING (${left}s): ${reason}`;
+                banner.className = "warning";
+                stage.classList.remove("alert");
+            }
+        }
+
+        async function startProctor(existingStream = null) {
+            try {
+                banner.textContent = "Starting camera...";
+                streamRef = existingStream || (await requestWebcamStream());
+                video.srcObject = streamRef;
+                await video.play();
+
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+
+                if (!landmarker) {
+                    banner.textContent = "Loading vision model...";
+                    const vision = await FilesetResolver.forVisionTasks(
+                        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+                    );
+                    landmarker = await FaceLandmarker.createFromOptions(vision, {
+                        baseOptions: {
+                            modelAssetPath:
+                                "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+                            delegate: "GPU"
+                        },
+                        runningMode: "VIDEO",
+                        numFaces: 4,
+                        outputFaceBlendshapes: false,
+                        outputFacialTransformationMatrixes: false
+                    });
+                }
+
+                violationStart = null;
+                lastTime = -1;
+                banner.textContent = "STATUS: FOCUSED";
+
+                const tick = () => {
+                    if (!examRunning) return;
+                    if (video.currentTime !== lastTime) {
+                        lastTime = video.currentTime;
+                        const res = landmarker.detectForVideo(video, performance.now());
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                        let reason = null;
+                        let metrics = {};
+
+                        if (!res.faceLandmarks || res.faceLandmarks.length === 0) {
+                            reason = "NO FACE DETECTED";
+                            telemetry.textContent = "Yaw: -- | Pitch: -- | Gaze: --";
+                        } else if (res.faceLandmarks.length > 1) {
+                            reason = `MULTIPLE FACES (${res.faceLandmarks.length})`;
+                            telemetry.textContent = `Faces: ${res.faceLandmarks.length}`;
+                        } else {
+                            const lm = res.faceLandmarks[0];
+                            const { yawNorm, pitchNorm } = estimateHeadTurn(lm);
+                            const g1 = gazeRatio(lm, 33, 133, [468, 469, 470, 471, 472]);
+                            const g2 = gazeRatio(lm, 263, 362, [473, 474, 475, 476, 477]);
+                            const gaze = (g1 + g2) / 2;
+                            metrics = { yaw_norm: yawNorm, pitch_norm: pitchNorm, gaze };
+
+                            telemetry.textContent =
+                                `Yaw: ${yawNorm.toFixed(2)} | Pitch: ${pitchNorm.toFixed(2)} | Gaze: ${gaze.toFixed(2)}`;
+
+                            ctx.fillStyle = "#38bdf8";
+                            for (const idx of [468, 473]) {
+                                ctx.beginPath();
+                                ctx.arc(lm[idx].x * canvas.width, lm[idx].y * canvas.height, 4, 0, Math.PI * 2);
+                                ctx.fill();
+                            }
+
+                            if (Math.abs(yawNorm) > YAW_THRESHOLD) {
+                                reason = "HEAD TURNED SIDEWAYS";
+                            } else if (Math.abs(pitchNorm) > PITCH_THRESHOLD) {
+                                reason = "HEAD TILTED UP/DOWN";
+                            } else if (gaze < GAZE_LOW || gaze > GAZE_HIGH) {
+                                reason = `EYES GAZING ${gaze < GAZE_LOW ? "LEFT" : "RIGHT"}`;
+                            }
+                        }
+
+                        applyProctorStatus(reason, metrics);
+                    }
+                    rafHandle = requestAnimationFrame(tick);
+                };
+
+                rafHandle = requestAnimationFrame(tick);
+            } catch (err) {
+                console.error(err);
+                banner.textContent = `PROCTOR ERROR: ${err.message || err}`;
+                banner.className = "alert";
+            }
+        }
+
+        function stopProctor() {
+            if (rafHandle) cancelAnimationFrame(rafHandle);
+            if (streamRef) {
+                streamRef.getTracks().forEach((t) => t.stop());
+                streamRef = null;
+            }
+        }
+    </script>
+</body>
+
+</html>
